@@ -1,6 +1,15 @@
 {
 	"users": [],
-	"forms": [],
+	"forms": [
+		{
+			"id": "001",
+			"ownerId": "001",
+			"title": "Форма опроса №1",
+			"description": "Опрос на тему любимого хобби",
+			"createdAt": "2026-12-08T12:00:00.000Z",
+			"responsesCount": 0
+		}
+	],
 	"questions": [],
 	"responses": [],
 	"answers": []
