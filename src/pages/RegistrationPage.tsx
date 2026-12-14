@@ -5,6 +5,7 @@ import { registerUser } from "../api/auth";
 import { useState } from "react";
 import { useAppDispatch } from "../hooks/redux";
 import { loginSucceeded } from "../features/auth/authSlice";
+import { useNavigate } from "react-router";
 
 const schema = z
 	.object({
@@ -31,6 +32,7 @@ const schema = z
 export const RegistrationPage = () => {
 	const [errorMessage, setErrorMessage] = useState<string | null>(null);
 	const dispatch = useAppDispatch();
+	const navigate = useNavigate();
 
 	const {
 		register,
@@ -57,6 +59,7 @@ export const RegistrationPage = () => {
 
 			dispatch(loginSucceeded(createdUser));
 			reset();
+			navigate("/");
 		} catch (error) {
 			setErrorMessage(
 				error instanceof Error ? error.message : "Не удалось зарегистрироваться",
