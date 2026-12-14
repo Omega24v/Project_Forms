@@ -1,11 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-
-interface User {
-	id: string;
-	firstName: string;
-	lastName: string;
-	email: string;
-}
+import type { User } from "./types";
 
 type AuthStatus = "idle" | "loading" | "failed";
 
