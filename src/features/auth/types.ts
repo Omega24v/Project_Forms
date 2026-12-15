@@ -19,3 +19,8 @@ export interface User {
 	lastName: string;
 	email: string;
 }
+
+export interface LoginRequest {
+	email: string;
+	password: string;
+}
