@@ -69,6 +69,8 @@ export const RegistrationPage = () => {
 
 	return (
 		<div>
+			<title>SignUp</title>
+
 			<h1>Регистрация</h1>
 			<form onSubmit={handleSubmit(handlerRegistration)}>
 				<label>

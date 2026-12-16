@@ -36,12 +36,12 @@ export const LoginPage = () => {
 		setErrorMessage(null);
 
 		try {
-			const createdUser = await loginUser({
+			const loginDataUser = await loginUser({
 				email,
 				password,
 			});
 
-			dispatch(loginSucceeded(createdUser));
+			dispatch(loginSucceeded(loginDataUser));
 			reset();
 			navigate("/");
 		} catch (error) {
@@ -53,6 +53,8 @@ export const LoginPage = () => {
 
 	return (
 		<div>
+			<title>Login</title>
+
 			<h1>Войти</h1>
 			<form onSubmit={handleSubmit(handlerLogin)}>
 				<label>
