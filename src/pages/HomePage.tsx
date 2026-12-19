@@ -1,11 +1,16 @@
-import { useEffect, useState } from 'react';
-import { getForms } from '../api/forms';
-import type { Form } from '../types/form';
+import { useEffect, useState } from "react";
+import { getForms } from "../api/forms";
+import type { Form } from "../types/form";
+import { useLocation } from "react-router";
 
 export const HomePage = () => {
 	const [forms, setForms] = useState<Form[]>([]);
 	const [isLoading, setIsLoading] = useState(true);
 	const [error, setError] = useState<string | null>(null);
+
+	const location = useLocation();
+	const message = (location.state as { message?: string } | null)?.message;
+	const [visibleMessage, setVisibleMessage] = useState(message ?? null);
 
 	useEffect(() => {
 		const loadForms = async () => {
@@ -14,15 +19,24 @@ export const HomePage = () => {
 				setForms(loadedForms);
 			} catch (error) {
 				setError(
-					error instanceof Error ? error.message : 'Не удалось загрузить формы',
+					error instanceof Error ? error.message : "Не удалось загрузить формы",
 				);
 			} finally {
 				setIsLoading(false);
 			}
 		};
-
 		loadForms();
 	}, []);
+
+	useEffect(() => {
+		if (!message) return;
+
+		const timerId = window.setTimeout(() => {
+			setVisibleMessage(null);
+		}, 2000);
+
+		return () => window.clearTimeout(timerId);
+	}, [message]);
 
 	if (isLoading) return <p>Загрузка...</p>;
 	if (error) return <p role="alert">Возникла ошибка {error}</p>;
@@ -30,6 +44,7 @@ export const HomePage = () => {
 
 	return (
 		<>
+			{visibleMessage && <p role="status">{visibleMessage}</p>}
 			{forms.map(({ id, title, description, createdAt, responsesCount }) => {
 				return (
 					<div key={id}>

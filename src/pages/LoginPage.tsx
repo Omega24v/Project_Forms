@@ -5,7 +5,7 @@ import { loginUser } from "../api/auth";
 import { useState } from "react";
 import { useAppDispatch } from "../hooks/redux";
 import { loginSucceeded } from "../features/auth/authSlice";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 
 const schema = z.object({
 	email: z
@@ -20,6 +20,9 @@ export const LoginPage = () => {
 	const dispatch = useAppDispatch();
 	const navigate = useNavigate();
 
+	const location = useLocation();
+	const message = (location.state as { message?: string } | null)?.message;
+	
 	const {
 		register,
 		handleSubmit,
@@ -45,9 +48,7 @@ export const LoginPage = () => {
 			reset();
 			navigate("/");
 		} catch (error) {
-			setErrorMessage(
-				error instanceof Error ? error.message : "Не удалось войти",
-			);
+			setErrorMessage(error instanceof Error ? error.message : "Не удалось войти");
 		}
 	};
 
@@ -56,6 +57,8 @@ export const LoginPage = () => {
 			<title>Login</title>
 
 			<h1>Войти</h1>
+
+			{message && <p role="status">{message}</p>}
 			<form onSubmit={handleSubmit(handlerLogin)}>
 				<label>
 					<span>Электронная почта</span>

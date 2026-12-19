@@ -5,7 +5,7 @@ import { registerUser } from "../api/auth";
 import { useState } from "react";
 import { useAppDispatch } from "../hooks/redux";
 import { loginSucceeded } from "../features/auth/authSlice";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 const schema = z
 	.object({
@@ -113,6 +113,7 @@ export const RegistrationPage = () => {
 				<button type="submit" disabled={!isValid}>
 					Регистрация
 				</button>
+				<div>У вас есть аккаунт? <Link to="/login">Войти</Link></div>
 				<p>{errorMessage}</p>
 			</form>
 		</div>
