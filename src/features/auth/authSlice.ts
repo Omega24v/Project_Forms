@@ -29,7 +29,12 @@ export const authSlice = createSlice({
 			state.status = "idle";
 			state.error = null;
 		},
+		updateProfile(state, action: PayloadAction<User>) {
+			state.user = action.payload;
+			state.status = "idle";
+			state.error = null;
+		},
 	},
 });
 
-export const { loginSucceeded, loggedOut } = authSlice.actions;
+export const { loginSucceeded, loggedOut, updateProfile } = authSlice.actions;

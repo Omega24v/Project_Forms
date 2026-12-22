@@ -1,4 +1,10 @@
-import type { LoginRequest, RegisterRequest, User } from "../features/auth/types";
+import type {
+	LoginRequest,
+	ProfileChanges,
+	RegisterRequest,
+	StoredUser,
+	User,
+} from "../features/auth/types";
 
 const API_URL = "http://localhost:3001";
 
@@ -44,10 +50,6 @@ export const registerUser = async (data: RegisterRequest): Promise<User> => {
 	};
 };
 
-interface StoredUser extends User {
-	password: string;
-}
-
 export const loginUser = async (data: LoginRequest): Promise<User> => {
 	const response = await fetch(
 		`${API_URL}/users?email=${encodeURIComponent(data.email)}`,
@@ -70,5 +72,52 @@ export const loginUser = async (data: LoginRequest): Promise<User> => {
 		firstName,
 		lastName,
 		email,
+	};
+};
+
+export const updateUserProfile = async (
+	userId: string,
+	changes: ProfileChanges,
+): Promise<User> => {
+	const emailCheckResponse = await fetch(
+		`${API_URL}/users?email=${encodeURIComponent(changes.email)}`,
+	);
+
+	if (!emailCheckResponse.ok) {
+		throw new Error("Не удалось проверить email");
+	}
+
+	const matchingUser: User[] = await emailCheckResponse.json();
+
+	const emailBelongsToAnotherUser = matchingUser.some(
+		(matchingUser) => matchingUser.id !== userId,
+	);
+
+	if (emailBelongsToAnotherUser) {
+		throw new Error("Этот email уже зарегистрирован");
+	}
+
+	const response = await fetch(`${API_URL}/users/${userId}`, {
+		method: "PATCH",
+		headers: {
+			"Content-Type": "application/json",
+		},
+		body: JSON.stringify(changes),
+	});
+
+	if (!response.ok) {
+		throw new Error(
+			`Не удалось обновить пользователя: ${response.status}: ${response.statusText}`,
+		);
+	}
+
+	const updatedUser = await response.json();
+	const { firstName, lastName, email } = updatedUser;
+
+	return {
+		id: userId,
+		firstName: firstName,
+		lastName: lastName,
+		email: email,
 	};
 };

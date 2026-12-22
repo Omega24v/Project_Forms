@@ -1,3 +1,4 @@
+export type ProfileChanges = Pick<User, "firstName" | "lastName" | "email">;
 export interface RegistrationFormValues {
 	firstName: string;
 	lastName: string;
@@ -22,5 +23,9 @@ export interface User {
 
 export interface LoginRequest {
 	email: string;
+	password: string;
+}
+
+export interface StoredUser extends User {
 	password: string;
 }
