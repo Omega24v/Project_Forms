@@ -5,6 +5,8 @@ import {
 	ProfilePage,
 	NotFoundPage,
 	LoginPage,
+	CreateFormPage,
+	FormPage,
 } from "./pages";
 import { AppLayout, GuestLayout } from "./layouts";
 
@@ -14,6 +16,8 @@ export const AppRoutes = () => {
 			<Route element={<AppLayout />}>
 				<Route index element={<HomePage />} />
 				<Route path="me" element={<ProfilePage />} />
+				<Route path="forms/new" element={<CreateFormPage />} />
+				<Route path="forms/:formId/edit" element={<FormPage />} />
 			</Route>
 			<Route element={<GuestLayout />}>
 				<Route path="/login" element={<LoginPage />} />
