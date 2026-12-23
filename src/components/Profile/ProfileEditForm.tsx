@@ -52,30 +52,48 @@ export const ProfileEditForm = ({
 
 	return (
 		<div>
-			<button type="button" className="cancel-edit" onClick={onCancel}>
-				Отмена
-			</button>
-			<form onSubmit={handleSubmit(onSave)}>
-				<label>
-					<span>Имя</span>
-					<input type="text" placeholder="Имя" {...register("firstName")} />
-					<p>{errors.firstName?.message}</p>
-				</label>
-				<label>
-					<span>Фамилия</span>
-					<input type="text" placeholder="Фамилия" {...register("lastName")} />
-					<p>{errors.lastName?.message}</p>
-				</label>
-				<label>
-					<span>Электронная почта</span>
-					<input type="email" placeholder="Почта" {...register("email")} />
-					<p>{errors.email?.message}</p>
-				</label>
-				<button type="submit" disabled={!isValid || !isDirty}>
-					Сохранить
+			<div className="mb-6 flex items-center justify-between gap-4">
+				<div>
+					<h2 className="text-lg font-medium text-[#202124]">Личные данные</h2>
+					<p className="mt-1 text-sm text-[#5f6368]">Изменения сохранятся в вашем аккаунте.</p>
+				</div>
+				<button
+					type="button"
+					onClick={onCancel}
+					className="rounded-lg px-3 py-2 text-sm font-medium text-[#5f6368] hover:bg-[#f1f3f4]"
+				>
+					Отмена
+				</button>
+			</div>
+			<form onSubmit={handleSubmit(onSave)} className="space-y-5">
+				{([
+					["firstName", "Имя", "text"],
+					["lastName", "Фамилия", "text"],
+					["email", "Электронная почта", "email"],
+				] as const).map(([field, label, type]) => {
+					const fieldError = errors[field];
+					return (
+						<label key={field} className="block">
+							<span className="mb-1.5 block text-sm font-medium text-[#3c4043]">{label}</span>
+							<input
+								type={type}
+								{...register(field)}
+								aria-invalid={Boolean(fieldError)}
+								className="w-full max-w-xl rounded-lg border border-[#dadce0] px-3.5 py-3 text-sm text-[#202124] outline-none transition focus:border-[#673ab7] focus:ring-2 focus:ring-[#673ab7]/15"
+							/>
+							{fieldError && <span className="mt-1 block text-xs text-[#b3261e]">{fieldError.message}</span>}
+						</label>
+					);
+				})}
+				{errorServerMessage && <p role="alert" className="text-sm text-[#b3261e]">{errorServerMessage}</p>}
+				<button
+					type="submit"
+					disabled={!isValid || !isDirty}
+					className="rounded-lg bg-[#673ab7] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#5e35b1] disabled:cursor-not-allowed disabled:bg-[#c7c7c7]"
+				>
+					Сохранить изменения
 				</button>
 			</form>
-			{errorServerMessage && <p role="alert">{errorServerMessage}</p>}
 		</div>
 	);
 };
