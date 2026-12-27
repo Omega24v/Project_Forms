@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ProfileView } from "../components/Profile/ProfileView";
-import { useAppDispatch, useAppSelector } from "../hooks/redux";
+import { useAppDispatch, useAppSelector } from "../app/redux";
 import { ProfileEditForm } from "../components/Profile/ProfileEditForm";
 import { updateUserProfile } from "../api/auth";
 import { updateProfile } from "../features/auth/authSlice";
@@ -44,9 +44,15 @@ export const ProfilePage = () => {
 	return (
 		<div className="mx-auto max-w-3xl">
 			<div className="mb-6">
-				<p className="mb-2 text-sm font-medium text-[#673ab7]">Настройки аккаунта</p>
-				<h1 className="text-3xl font-normal tracking-tight text-[#202124]">Профиль</h1>
-				<p className="mt-2 text-sm text-[#5f6368]">Управляйте личными данными аккаунта.</p>
+				<p className="mb-2 text-sm font-medium text-[#673ab7]">
+					Настройки аккаунта
+				</p>
+				<h1 className="text-3xl font-normal tracking-tight text-[#202124]">
+					Профиль
+				</h1>
+				<p className="mt-2 text-sm text-[#5f6368]">
+					Управляйте личными данными аккаунта.
+				</p>
 			</div>
 
 			{isEditing ? (

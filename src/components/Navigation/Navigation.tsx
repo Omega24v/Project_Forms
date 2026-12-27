@@ -1,6 +1,6 @@
 import { NavLink, useNavigate } from "react-router";
 import { loggedOut } from "../../features/auth/authSlice";
-import { useAppDispatch, useAppSelector } from "../../hooks/redux";
+import { useAppDispatch, useAppSelector } from "../../app/redux";
 
 export const Navigation = () => {
 	const dispatch = useAppDispatch();
@@ -21,12 +21,11 @@ export const Navigation = () => {
 			>
 				<NavLink to="/" end className="flex shrink-0 items-center gap-3">
 					<span className="grid size-9 place-items-center rounded-lg bg-[#673ab7] text-white">
-						<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="size-5">
-							<path d="M6 3.75h12a1.75 1.75 0 0 1 1.75 1.75v13A1.75 1.75 0 0 1 18 20.25H6a1.75 1.75 0 0 1-1.75-1.75v-13A1.75 1.75 0 0 1 6 3.75Z" stroke="currentColor" strokeWidth="1.5" />
-							<path d="M8 8h8M8 12h8M8 16h4" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
-						</svg>
+						<i aria-hidden="true" className="lni lni-file-pencil text-xl" />
 					</span>
-					<span className="text-xl font-normal tracking-tight text-[#5f6368]">Формы</span>
+					<span className="text-xl font-normal tracking-tight text-[#5f6368]">
+						Формы
+					</span>
 				</NavLink>
 
 				<div className="flex items-center gap-1 sm:gap-3">
@@ -47,7 +46,9 @@ export const Navigation = () => {
 						to="/forms/new"
 						className="inline-flex items-center gap-2 rounded-full bg-[#673ab7] px-3 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#5e35b1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#673ab7] sm:px-4"
 					>
-						<span aria-hidden="true" className="text-lg leading-none">+</span>
+						<span aria-hidden="true" className="text-lg leading-none">
+							+
+						</span>
 						<span className="hidden sm:inline">Создать форму</span>
 						<span className="sm:hidden">Создать</span>
 					</NavLink>
@@ -63,7 +64,9 @@ export const Navigation = () => {
 								<p className="truncate text-sm font-medium text-[#202124]">
 									{user?.firstName} {user?.lastName}
 								</p>
-								<p className="truncate text-xs text-[#5f6368]">{user?.email}</p>
+								<p className="truncate text-xs text-[#5f6368]">
+									{user?.email}
+								</p>
 							</div>
 							<NavLink
 								to="/me"

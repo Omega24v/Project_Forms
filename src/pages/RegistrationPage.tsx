@@ -3,7 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { registerUser } from "../api/auth";
 import { useState } from "react";
-import { useAppDispatch } from "../hooks/redux";
+import { useAppDispatch } from "../app/redux";
 import { loginSucceeded } from "../features/auth/authSlice";
 import { Link, useNavigate } from "react-router";
 
@@ -73,34 +73,62 @@ export const RegistrationPage = () => {
 			<section className="w-full max-w-lg rounded-2xl border border-[#dadce0] border-t-8 border-t-[#673ab7] bg-white p-6 shadow-sm sm:p-9">
 				<div className="mb-7">
 					<p className="mb-3 text-sm font-medium text-[#673ab7]">Формы</p>
-					<h1 className="text-3xl font-normal tracking-tight text-[#202124]">Создайте аккаунт</h1>
-					<p className="mt-2 text-sm text-[#5f6368]">Заполните данные, чтобы начать создавать формы.</p>
+					<h1 className="text-3xl font-normal tracking-tight text-[#202124]">
+						Создайте аккаунт
+					</h1>
+					<p className="mt-2 text-sm text-[#5f6368]">
+						Заполните данные, чтобы начать создавать формы.
+					</p>
 				</div>
 				<form onSubmit={handleSubmit(handlerRegistration)} className="space-y-4">
-					{([
-						["firstName", "Имя", "Введите имя", "text"],
-						["lastName", "Фамилия", "Введите фамилию", "text"],
-						["email", "Электронная почта", "Введите почту", "email"],
-						["password", "Пароль", "Введите пароль", "password"],
-						["confirmPassword", "Повторить пароль", "Повторите пароль", "password"],
-					] as const).map(([field, label, placeholder, type]) => {
+					{(
+						[
+							["firstName", "Имя", "Введите имя", "text"],
+							["lastName", "Фамилия", "Введите фамилию", "text"],
+							["email", "Электронная почта", "Введите почту", "email"],
+							["password", "Пароль", "Введите пароль", "password"],
+							[
+								"confirmPassword",
+								"Повторить пароль",
+								"Повторите пароль",
+								"password",
+							],
+						] as const
+					).map(([field, label, placeholder, type]) => {
 						const fieldError = errors[field];
 						return (
 							<label key={field} className="block">
-								<span className="mb-1.5 block text-sm font-medium text-[#3c4043]">{label}</span>
+								<span className="mb-1.5 block text-sm font-medium text-[#3c4043]">
+									{label}
+								</span>
 								<input
 									type={type}
 									placeholder={placeholder}
-									autoComplete={field === "password" || field === "confirmPassword" ? "new-password" : field === "email" ? "email" : "given-name"}
+									autoComplete={
+										field === "password" ||
+										field === "confirmPassword"
+											? "new-password"
+											: field === "email"
+												? "email"
+												: "given-name"
+									}
 									aria-invalid={Boolean(fieldError)}
 									{...register(field)}
 									className="w-full rounded-lg border border-[#dadce0] px-3.5 py-3 text-sm text-[#202124] outline-none transition focus:border-[#673ab7] focus:ring-2 focus:ring-[#673ab7]/15"
 								/>
-								{fieldError && <span className="mt-1 block text-xs text-[#b3261e]">{fieldError.message}</span>}
+								{fieldError && (
+									<span className="mt-1 block text-xs text-[#b3261e]">
+										{fieldError.message}
+									</span>
+								)}
 							</label>
 						);
 					})}
-					{errorMessage && <p role="alert" className="text-sm text-[#b3261e]">{errorMessage}</p>}
+					{errorMessage && (
+						<p role="alert" className="text-sm text-[#b3261e]">
+							{errorMessage}
+						</p>
+					)}
 					<button
 						type="submit"
 						disabled={!isValid}
@@ -111,7 +139,12 @@ export const RegistrationPage = () => {
 				</form>
 				<p className="mt-6 text-center text-sm text-[#5f6368]">
 					Уже есть аккаунт?{" "}
-					<Link to="/login" className="font-medium text-[#673ab7] hover:underline">Войти</Link>
+					<Link
+						to="/login"
+						className="font-medium text-[#673ab7] hover:underline"
+					>
+						Войти
+					</Link>
 				</p>
 			</section>
 		</div>
