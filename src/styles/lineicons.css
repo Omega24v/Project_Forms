@@ -1,0 +1,53 @@
+@font-face {
+	font-family: "Lineicons";
+	src: url("../../node_modules/lineicons-react/dist/9065bfe481020b04b68a.woff2")
+		format("woff2");
+	font-display: block;
+}
+
+.lni {
+	display: inline-block;
+	font-family: "Lineicons";
+	font-style: normal;
+	font-weight: normal;
+	line-height: 1;
+	flex-shrink: 0;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.lni-align-text-left::before {
+	content: "\ea0a";
+}
+
+.lni-check-circle-1::before {
+	content: "\ea79";
+}
+
+.lni-check-square-2::before {
+	content: "\ea7a";
+}
+
+.lni-chevron-down::before {
+	content: "\ea7b";
+}
+
+.lni-file-pencil::before {
+	content: "\eadf";
+}
+
+.lni-file-multiple::before {
+	content: "\eade";
+}
+
+.lni-text-paragraph::before {
+	content: "\ec0c";
+}
+
+.lni-trash-3::before {
+	content: "\ec17";
+}
+
+.lni-xmark::before {
+	content: "\ec52";
+}

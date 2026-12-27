@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@layer base {
+	:root {
+		font-family: Arial, Helvetica, sans-serif;
+		color: #202124;
+		background: #f0ebf8;
+		font-synthesis: none;
+		text-rendering: optimizeLegibility;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	body {
+		min-width: 320px;
+		min-height: 100vh;
+		margin: 0;
+	}
+
+	button,
+	input,
+	textarea,
+	select {
+		font: inherit;
+	}
+
+	button,
+	a,
+	summary {
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	::selection {
+		color: #202124;
+		background: #eaddff;
+	}
+}
+
+@layer components {
+	.form-required-switch {
+		position: relative;
+		width: 36px;
+		height: 20px;
+		flex: none;
+		appearance: none;
+		border-radius: 9999px;
+		background: #bdc1c6;
+		cursor: pointer;
+		transition: background-color 150ms ease;
+	}
+
+	.form-required-switch::before {
+		position: absolute;
+		top: 2px;
+		left: 2px;
+		width: 16px;
+		height: 16px;
+		border-radius: 50%;
+		background: white;
+		box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+		content: "";
+		transition: transform 150ms ease;
+	}
+
+	.form-required-switch:checked {
+		background: #673ab7;
+	}
+
+	.form-required-switch:checked::before {
+		transform: translateX(16px);
+	}
+
+	.form-required-switch:focus-visible {
+		outline: 2px solid #673ab7;
+		outline-offset: 2px;
+	}
+}
