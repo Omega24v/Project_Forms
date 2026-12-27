@@ -1,10 +1,11 @@
 import { createRoot } from 'react-dom/client'
 import { StrictMode } from 'react'
 import { BrowserRouter } from 'react-router'
-import { store } from './store.ts'
+import { store } from './app/store.ts'
+import { App } from './app/App.tsx'
 import { Provider } from 'react-redux'
-import { App } from './App.tsx'
-import './index.css'
+import './styles/index.css'
+import './styles/lineicons.css'
 
 createRoot(document.getElementById('root')!).render(
 	<StrictMode>

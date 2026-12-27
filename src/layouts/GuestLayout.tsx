@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from "react-router";
-import { useAppSelector } from "../hooks/redux";
+import { useAppSelector } from "../app/redux";
 
 export const GuestLayout = () => {
 	const user = useAppSelector((state) => state.auth.user);
